@@ -6,17 +6,16 @@ export default function TechnicianDashboard() {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // Fetch bookings
+  // getting bookings
   const getBookings = async () => {
     try {
-      const data = await fetchAPI("/booking"); // use technician's bookings endpoint
+      const data = await fetchAPI("/booking"); 
       setBookings(data);
     } catch (err) {
       console.error(err.message);
     }
   };
 
-  // Fetch notifications
   const getNotifications = async () => {
     try {
       const data = await fetchAPI("/notifications");
@@ -30,10 +29,6 @@ export default function TechnicianDashboard() {
   useEffect(() => {
     getBookings();
     getNotifications();
-
-    // Optional: refresh notifications every 30s
-    const interval = setInterval(getNotifications, 30000);
-    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -50,7 +45,6 @@ export default function TechnicianDashboard() {
         </div>
       </div>
 
-      {/* Bookings List */}
       <div>
         {bookings.length === 0 ? (
           <p>No bookings found.</p>
@@ -74,7 +68,6 @@ export default function TechnicianDashboard() {
         )}
       </div>
 
-      {/* Notifications List */}
       <div className="mt-6">
         <h3 className="text-xl font-semibold mb-2">Notifications</h3>
         {notifications.length === 0 ? (
