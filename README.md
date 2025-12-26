@@ -71,5 +71,3 @@ Frontend: https://prnv-sepia.vercel.app/
 Demo Login: anu@gmail.com / 123456
 
 Booking Status: BOOKED | CANCELLED | EXPIRED
-
-Notes: Backend must run first, JWT via localStorage, slot conflicts handled server-side.
